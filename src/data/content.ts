@@ -52,7 +52,7 @@ export interface ProcessStep {
   detail: string;
 }
 
-export const CONTACT_EMAIL = 'advisory@ruprocurementgroup.com';
+export const CONTACT_EMAIL = 'ru@ruprocurementgroup.com';
 
 export type NavRoute = '/' | '/advisory' | '/brands' | '/results' | '/firm';
 
