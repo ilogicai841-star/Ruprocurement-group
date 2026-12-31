@@ -9,7 +9,9 @@ import {
 } from '../data/content';
 import { AdvisorySpotlight } from '../components/AdvisorySpotlight';
 import { ClientLogo } from '../components/ClientLogo';
+import { FaqSection } from '../components/FaqSection';
 import { Hero } from '../components/Hero';
+import { PackagesSection } from '../components/PackagesSection';
 import { ProcessSection } from '../components/ProcessSection';
 import { ResultsSection } from '../components/ResultsSection';
 import { ToolsMarquee } from '../components/ToolsMarquee';
@@ -37,9 +39,17 @@ export function HomePage({
   const mandates = isUK ? UK_MANDATES : MANDATES;
   const sectors = isUK ? UK_SECTOR_SHOWCASE : SECTOR_SHOWCASE;
 
+  const resultsBlock = (
+    <ResultsSection
+      onOpenProof={onOpenProof}
+      onOpenBrief={onOpenBrief}
+      onBrowseSamples={() => onNavigate('/results', { focus: 'samples' })}
+    />
+  );
+
   return (
     <div className="animate-fade-in">
-      {/* 1. Full-Bleed Monochrome Skyline Hero */}
+      {/* 1. Benefit-Led Hero with 15-min call CTA, WhatsApp & phone */}
       <Hero
         onOpenBrief={() => onOpenBrief('Tender Advisory')}
         onViewProof={() =>
@@ -49,20 +59,19 @@ export function HomePage({
         }
       />
 
-      {/* 2. Restored Scrolling Ecosystems & Compliance Marquee */}
+      {/* 2. Ecosystems & Compliance Marquee */}
       <ToolsMarquee />
 
-      {/* 3. Verified Track Record & Real NSW Approvals */}
-      <ResultsSection
-        onOpenProof={onOpenProof}
-        onOpenBrief={onOpenBrief}
-        onBrowseSamples={() => onNavigate('/results', { focus: 'samples' })}
-      />
+      {/* 3. Clear Paid Packages & Prices (strictly separated by market) */}
+      <PackagesSection onBookCall={() => onOpenBrief('Tender Advisory')} />
 
-      {/* 4. Mission Statement Strip — Calm Editorial Thesis */}
+      {/* 4. On Australia root site, show NSW Official Proof directly after packages */}
+      {!isUK && resultsBlock}
+
+      {/* 5. Mission Statement Strip — Calm Editorial Thesis */}
       <section
         aria-label="Our mandate"
-        className="border-t hairline-border bg-[#F9F9FB] py-16 sm:py-22"
+        className="border-t hairline-border bg-white py-16 sm:py-22"
       >
         <div className="mx-auto max-w-3xl px-5 sm:px-8 text-center">
           <p className="eyebrow-label text-[#2E5E8A]">
@@ -92,10 +101,10 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 5. Interactive Wide-Banner 2-Pillar Spotlight */}
+      {/* 6. Interactive Wide-Banner 2-Pillar Spotlight */}
       <AdvisorySpotlight onNavigate={onNavigate} />
 
-      {/* 6. Editorial Capabilities Index — Spacious Full-Width Rows */}
+      {/* 7. Editorial Capabilities Index — Spacious Full-Width Rows */}
       <section className="border-t hairline-border bg-[#F9F9FB] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 sm:mb-14">
@@ -149,7 +158,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 6. Real Architectural Photography Sector Experience Strip */}
+      {/* 8. Sector Experience Strip */}
       <section className="border-t hairline-border bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 sm:mb-12">
@@ -210,7 +219,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 7. Selected Brands & Partners Wall — Relocated Cleanly Below Results & Sectors */}
+      {/* 9. Selected Brands & Partners Wall */}
       <section
         aria-label="Brands we have supported"
         className="border-t hairline-border bg-[#F9F9FB] py-14 sm:py-20"
@@ -291,8 +300,14 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 8. Three-Phase Engagement Process */}
+      {/* 10. On UK site, move Australian Mainworx/NSW proof down and clearly label as Group Track Record */}
+      {isUK && resultsBlock}
+
+      {/* 11. Three-Phase Engagement Process */}
       <ProcessSection />
+
+      {/* 12. Frequently Asked Questions (aligned with FAQPage JSON-LD) */}
+      <FaqSection />
     </div>
   );
 }

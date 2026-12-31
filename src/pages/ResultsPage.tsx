@@ -170,11 +170,13 @@ export function ResultsPage({
         </div>
       </section>
 
-      <ResultsSection
-        onOpenProof={onOpenProof}
-        onOpenBrief={onOpenBrief}
-        hideHeader
-      />
+      {!isUK && (
+        <ResultsSection
+          onOpenProof={onOpenProof}
+          onOpenBrief={onOpenBrief}
+          hideHeader
+        />
+      )}
 
       {/* Filterable Real Client Sample Document Library */}
       <section
@@ -369,6 +371,13 @@ export function ResultsPage({
           )}
         </div>
       </section>
+
+      {isUK && (
+        <ResultsSection
+          onOpenProof={onOpenProof}
+          onOpenBrief={onOpenBrief}
+        />
+      )}
     </div>
   );
 }

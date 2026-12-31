@@ -390,7 +390,7 @@ export function BrandsPage({
             </h2>
             <p className="mt-4 text-[13.5px] sm:text-[14px] leading-[1.68] text-[#525866]">
               Dedicated commercial, tendering, and contract governance support
-              for construction, remedial, and specialist trade organizations
+              for construction, remedial, and specialist trade organisations
               across Australia.
             </p>
           </div>

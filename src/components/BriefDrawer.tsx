@@ -1,10 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, MessageCircle, Phone, X } from 'lucide-react';
 import {
   SERVICE_OPTIONS,
   TIMELINE_OPTIONS,
   type ServiceOption,
 } from '../data/content';
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  WHATSAPP_URL,
+} from '../data/packages';
 import { useRegion } from '../context/RegionContext';
 import {
   createBriefReference,
@@ -152,13 +157,13 @@ export function BriefDrawer({
         <div className="flex items-start justify-between border-b hairline-border bg-white px-6 py-5 sm:px-8">
           <div>
             <p className="eyebrow-label text-[#2E5E8A] text-[10px]">
-              {isUK ? 'UK Advisory · Confidential Intake' : 'Confidential Intake'}
+              {isUK ? 'UK Advisory · 15-Minute Eligibility Call' : '15-Minute Eligibility Call'}
             </p>
             <h2
               id="brief-drawer-title"
-              className="font-display mt-1 text-[22px] font-bold tracking-[-0.02em] text-[#0A224E]"
+              className="font-display mt-1 text-[21px] font-bold tracking-[-0.02em] text-[#0A224E]"
             >
-              Submit a Brief
+              Check if you qualify
             </h2>
           </div>
 
@@ -201,7 +206,7 @@ export function BriefDrawer({
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#525866]">Organization</span>
+                  <span className="text-[#525866]">Organisation</span>
                   <span className="font-medium text-[#111317]">
                     {submittedRecord.organization}
                   </span>
@@ -245,10 +250,34 @@ export function BriefDrawer({
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <p className="text-[14px] leading-[1.6] text-[#525866]">
+              <div className="rounded-xl border hairline-border bg-white p-4">
+                <p className="text-[12px] font-semibold text-[#0A224E]">
+                  Prefer a faster reply?
+                </p>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#1F9D55] px-4 text-[12px] font-semibold text-white hover:bg-[#1A8849] transition-colors"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>WhatsApp us</span>
+                  </a>
+                  <a
+                    href={CONTACT_PHONE_TEL}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border hairline-border bg-[#F9F9FB] px-3.5 text-[12px] font-semibold text-[#0A224E] hover:border-[#2E5E8A] transition-colors tabular-nums"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-[#2E5E8A]" aria-hidden="true" />
+                    <span>{CONTACT_PHONE_DISPLAY}</span>
+                  </a>
+                </div>
+              </div>
+
+              <p className="text-[13.5px] leading-[1.6] text-[#525866]">
                 {isUK
-                  ? 'Outline your UK framework deadline, ITT scope, or contract mandate. All submissions are treated in strict confidence.'
-                  : 'Outline your tender deadline, agreement scope, or procurement mandate. All submissions are treated in strict confidence.'}
+                  ? 'Or send a short summary below to book a 15-minute eligibility call on your UK tender or framework.'
+                  : 'Or send a short summary below to book a 15-minute eligibility call on your NSW tender or panel application.'}
               </p>
 
               <div>
@@ -286,7 +315,7 @@ export function BriefDrawer({
                   htmlFor="brief-organization"
                   className="block text-[12.5px] font-semibold text-[#0A224E]"
                 >
-                  Organization
+                  Organisation
                 </label>
                 <input
                   id="brief-organization"
@@ -328,7 +357,9 @@ export function BriefDrawer({
                   autoComplete="email"
                   value={values.email}
                   onChange={(e) => updateField('email', e.target.value)}
-                  placeholder="name@organization.com"
+                  placeholder={
+                    isUK ? 'name@organisation.co.uk' : 'name@organisation.com.au'
+                  }
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'brief-email-err' : undefined}
                   className={`${inputBase} ${

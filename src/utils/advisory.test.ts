@@ -13,7 +13,18 @@ import {
   validateBriefForm,
   wrapIndex,
 } from './advisory';
-import { UK_BRAND_PARTNERS, UK_CLIENT_SAMPLES } from '../data/ukContent';
+import {
+  UK_BRAND_PARTNERS,
+  UK_CLIENT_SAMPLES,
+  UK_HERO_COPY,
+  UK_RESULTS_COPY,
+} from '../data/ukContent';
+import {
+  AU_PACKAGES,
+  UK_PACKAGES,
+  WHATSAPP_URL,
+  buildWhatsAppUrl,
+} from '../data/packages';
 
 test('validateBriefForm rejects missing and invalid inputs', () => {
   const errors = validateBriefForm({
@@ -136,4 +147,49 @@ test('UK_CLIENT_SAMPLES contains 18 unique deliverables mapped to UK brands', ()
     assert.ok(doc.pdfUrl.startsWith('/assets/aistudio/'), `Bad pdfUrl: ${doc.pdfUrl}`);
     assert.ok(doc.thumbnail.startsWith('/assets/samples/uk-'), `Bad thumbnail: ${doc.thumbnail}`);
   }
+});
+
+test('legal routes /privacy and /terms parse cleanly for both AU and UK', () => {
+  assert.equal(parseRoute('#/privacy'), '/privacy');
+  assert.equal(parseRoute('#/terms'), '/terms');
+  assert.equal(parseRoute('#/uk/privacy'), '/privacy');
+  assert.equal(parseRoute('#/uk/terms'), '/terms');
+  assert.equal(parseRegion('#/uk/privacy'), 'uk');
+  assert.equal(routeToHash('/privacy', undefined, 'au'), '#/privacy');
+  assert.equal(routeToHash('/terms', undefined, 'uk'), '#/uk/terms');
+});
+
+test('AU and UK paid packages are strictly separated by currency and match exact prices', () => {
+  assert.equal(UK_PACKAGES.length, 3);
+  assert.deepEqual(
+    UK_PACKAGES.map((p) => p.price),
+    ['£149', '£495', '£1,495']
+  );
+  for (const pkg of UK_PACKAGES) {
+    assert.equal(pkg.price.includes('A$'), false);
+    assert.equal(pkg.whatsAppMessage.includes('A$'), false);
+  }
+
+  assert.equal(AU_PACKAGES.length, 3);
+  assert.deepEqual(
+    AU_PACKAGES.map((p) => p.price),
+    ['A$299', 'A$995', 'A$2,995']
+  );
+  for (const pkg of AU_PACKAGES) {
+    assert.equal(pkg.price.includes('£'), false);
+    assert.equal(pkg.whatsAppMessage.includes('£'), false);
+  }
+});
+
+test('WhatsApp links use the verified UK number and UK copy includes grounds maintenance', () => {
+  assert.ok(WHATSAPP_URL.startsWith('https://wa.me/447366984374?text='));
+  assert.ok(
+    buildWhatsAppUrl('Hello £149 check').startsWith(
+      'https://wa.me/447366984374?text=Hello'
+    )
+  );
+  assert.match(UK_HERO_COPY.subline, /grounds maintenance/i);
+  assert.match(UK_RESULTS_COPY.secondMetricBody, /grounds maintenance/i);
+  assert.equal(UK_RESULTS_COPY.subBody.includes('eight active partner'), false);
+  assert.match(UK_RESULTS_COPY.subBody, /nine active UK partner brands/i);
 });

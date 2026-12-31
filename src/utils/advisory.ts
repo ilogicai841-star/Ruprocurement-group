@@ -26,7 +26,7 @@ export function validateBriefForm(values: BriefFormValues): BriefFormErrors {
   }
 
   if (!values.organization.trim() || values.organization.trim().length < 2) {
-    errors.organization = 'Please enter your organization name.';
+    errors.organization = 'Please enter your organisation name.';
   }
 
   if (!values.email.trim()) {
@@ -90,7 +90,14 @@ export function findActiveChapterIndex(
 
 export type SiteRegion = 'au' | 'uk';
 
-export type AppRoute = '/' | '/advisory' | '/brands' | '/results' | '/firm';
+export type AppRoute =
+  | '/'
+  | '/advisory'
+  | '/brands'
+  | '/results'
+  | '/firm'
+  | '/privacy'
+  | '/terms';
 
 const VALID_ROUTES: readonly AppRoute[] = [
   '/',
@@ -98,6 +105,8 @@ const VALID_ROUTES: readonly AppRoute[] = [
   '/brands',
   '/results',
   '/firm',
+  '/privacy',
+  '/terms',
 ];
 
 export interface ParsedRouteState {

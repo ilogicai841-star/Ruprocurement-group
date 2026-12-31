@@ -264,7 +264,7 @@ export function CapabilityModal({
                 <table className="mt-3 w-full border-collapse text-left text-[12px]">
                   <thead>
                     <tr className="border-b border-[#0A224E]/20 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#525866]">
-                      <th className="py-2 pr-3">Organization</th>
+                      <th className="py-2 pr-3">Organisation</th>
                       <th className="py-2 pr-3">Sector</th>
                       <th className="py-2 text-right">Scope Supported</th>
                     </tr>

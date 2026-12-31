@@ -54,7 +54,14 @@ export interface ProcessStep {
 
 export const CONTACT_EMAIL = 'ru@ruprocurementgroup.com';
 
-export type NavRoute = '/' | '/advisory' | '/brands' | '/results' | '/firm';
+export type NavRoute =
+  | '/'
+  | '/advisory'
+  | '/brands'
+  | '/results'
+  | '/firm'
+  | '/privacy'
+  | '/terms';
 
 export interface NavDropdownItem {
   label: string;
@@ -110,7 +117,7 @@ export const NAV_LINKS: readonly NavLinkItem[] = [
     items: [
       {
         label: 'All Partner Brands',
-        description: 'Full portfolio of organizations supported by RU',
+        description: 'Full portfolio of organisations supported by RU',
         route: '/brands',
       },
       {

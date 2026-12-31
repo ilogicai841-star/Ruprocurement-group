@@ -1,0 +1,21 @@
+{
+  "name": "RU Procurement & Contract Solutions",
+  "short_name": "RU Procurement",
+  "description": "Fixed-fee tender eligibility checks, bid writing, document preparation, and contract advisory across the UK and Australia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A224E",
+  "theme_color": "#0A224E",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

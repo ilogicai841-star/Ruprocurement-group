@@ -1,5 +1,17 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowDown, ArrowUpRight, Check, CheckCircle2, Copy, FileText, Mail, Building2 } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Building2,
+  Check,
+  CheckCircle2,
+  Copy,
+  FileText,
+  Mail,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from 'lucide-react';
 import {
   CONTACT_EMAIL,
   FIRM_PRINCIPLES,
@@ -8,6 +20,12 @@ import {
   type NavRoute,
   type ServiceOption,
 } from '../data/content';
+import {
+  BOOK_CALL_LABEL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  WHATSAPP_URL,
+} from '../data/packages';
 import {
   createBriefReference,
   hasValidationErrors,
@@ -21,7 +39,6 @@ import { SectionRule, SubpageHeader } from '../components/SubpageHeader';
 import { ToolsMarquee } from '../components/ToolsMarquee';
 import { useRegion } from '../context/RegionContext';
 import { UK_FIRM_PRINCIPLES } from '../data/ukContent';
-import ruTeamSilhouette from '../assets/images/ru_team_silhouette_1798443208415.jpg';
 
 const STORAGE_KEY = 'ru_procurement_last_brief';
 
@@ -203,30 +220,50 @@ export function FirmPage({
                       ? 'For framework deadlines, ITT submissions, or contract risk reviews across the United Kingdom.'
                       : 'For tender deadlines, panel submissions, or contract risk reviews across NSW and Australia.'}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#0A224E]/[0.08] pt-3.5">
+                  <div className="mt-4 space-y-2.5 border-t border-[#0A224E]/[0.08] pt-3.5">
                     <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=Procurement%20or%20Tender%20Enquiry`}
-                      className="text-[12.5px] font-medium text-[#0A224E] hover:text-[#2E5E8A] transition-colors"
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-full bg-[#1F9D55] px-4 text-[12.5px] font-semibold text-white hover:bg-[#1A8849] transition-colors"
                     >
-                      {CONTACT_EMAIL}
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>WhatsApp &middot; {CONTACT_PHONE_DISPLAY}</span>
                     </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0A224E] hover:text-[#2E5E8A] transition-colors cursor-pointer"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[#2E5E8A]" aria-hidden="true" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5 text-[#525866]" aria-hidden="true" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <a
+                        href={CONTACT_PHONE_TEL}
+                        className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#0A224E] hover:text-[#2E5E8A] transition-colors tabular-nums"
+                      >
+                        <Phone className="h-3.5 w-3.5 text-[#2E5E8A]" aria-hidden="true" />
+                        <span>{CONTACT_PHONE_DISPLAY}</span>
+                      </a>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}?subject=Procurement%20or%20Tender%20Enquiry`}
+                        className="text-[12.5px] font-medium text-[#0A224E] hover:text-[#2E5E8A] transition-colors"
+                      >
+                        {CONTACT_EMAIL}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0A224E] hover:text-[#2E5E8A] transition-colors cursor-pointer"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#2E5E8A]" aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5 text-[#525866]" aria-hidden="true" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -337,7 +374,7 @@ export function FirmPage({
                           htmlFor="contact-org"
                           className="block text-[12.5px] font-semibold text-[#111317]"
                         >
-                          Organization <span className="text-red-600">*</span>
+                          Organisation <span className="text-red-600">*</span>
                         </label>
                         <input
                           id="contact-org"
@@ -376,7 +413,11 @@ export function FirmPage({
                         autoComplete="email"
                         value={formValues.email}
                         onChange={(e) => updateField('email', e.target.value)}
-                        placeholder="name@organization.com"
+                        placeholder={
+                          isUK
+                            ? 'name@organisation.co.uk'
+                            : 'name@organisation.com.au'
+                        }
                         aria-invalid={Boolean(errors.email)}
                         className={`${inputBase} ${
                           errors.email ? 'border-red-500' : 'border-[#D8DDE6]'
@@ -596,13 +637,77 @@ export function FirmPage({
             </div>
 
             <div className="lg:col-span-6 lg:pt-2">
-              <div className="overflow-hidden rounded-[16px] bg-white">
-                <img
-                  src={ruTeamSilhouette}
-                  alt="RU Procurement & Contract Solutions anonymous advisory team silhouettes with the transparent RU logo behind them"
-                  referrerPolicy="no-referrer"
-                  className="block aspect-[4/3] w-full object-contain object-center"
-                />
+              <div className="rounded-2xl border hairline-border bg-[#F6F7F9] p-7 sm:p-9">
+                <div className="flex items-center gap-2 text-[#2E5E8A]">
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <p className="eyebrow-label text-[10.5px]">
+                    Direct Advisory Access
+                  </p>
+                </div>
+
+                <h3
+                  className="font-display mt-3 text-[21px] sm:text-[23px] font-bold tracking-[-0.022em] leading-[1.22] text-[#0A224E]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  Speak directly with our tender desk before you commit.
+                </h3>
+
+                <p className="mt-3 text-[13.5px] leading-[1.68] text-[#525866]">
+                  {isUK
+                    ? 'Every engagement begins with a straight eligibility check and a fixed fee agreed in writing. No success fees, no surprises, and strict exclusivity once your deposit is paid.'
+                    : 'Every engagement begins with a straight eligibility check and a fixed fee agreed in writing. No success fees, no surprises, and strict exclusivity once your deposit is paid.'}
+                </p>
+
+                <div className="mt-6 space-y-2.5 border-t border-[#0A224E]/[0.08] pt-5 text-[13px]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[#525866]">WhatsApp &amp; Phone</span>
+                    <a
+                      href={CONTACT_PHONE_TEL}
+                      className="font-semibold text-[#0A224E] hover:text-[#2E5E8A] transition-colors tabular-nums"
+                    >
+                      {CONTACT_PHONE_DISPLAY}
+                    </a>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[#525866]">Direct Email</span>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="font-semibold text-[#0A224E] hover:text-[#2E5E8A] transition-colors"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[#525866]">Eligibility Answer</span>
+                    <span className="font-semibold text-[#0A224E]">
+                      Within 48 hours
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1F9D55] px-5 text-[13px] font-semibold text-white hover:bg-[#1A8849] transition-colors"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>WhatsApp us</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onOpenBrief('Tender Advisory')}
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#0A224E] px-5 text-[12.5px] font-semibold text-white hover:bg-[#0E2C63] transition-colors cursor-pointer"
+                  >
+                    <span>Book 15-min call</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#7EA8CC]" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <p className="mt-4 text-[11.5px] text-[#525866]">
+                  {BOOK_CALL_LABEL}
+                </p>
               </div>
             </div>
           </div>

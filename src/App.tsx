@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar';
 import { ProofDocumentModal } from './components/ProofDocumentModal';
 import { SamplePdfModal } from './components/SamplePdfModal';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { StickyWhatsAppBar } from './components/StickyWhatsAppBar';
 import { RegionProvider } from './context/RegionContext';
 import {
   CLIENT_SAMPLES,
@@ -20,6 +21,7 @@ import { AdvisoryPage } from './pages/AdvisoryPage';
 import { BrandsPage } from './pages/BrandsPage';
 import { FirmPage } from './pages/FirmPage';
 import { HomePage } from './pages/HomePage';
+import { LegalPage } from './pages/LegalPage';
 import { ResultsPage } from './pages/ResultsPage';
 import {
   parseLocationState,
@@ -27,6 +29,7 @@ import {
   type ParsedRouteState,
   type SiteRegion,
 } from './utils/advisory';
+import { applySeoMetadata } from './utils/seo';
 
 export default function App() {
   const [locationState, setLocationState] = useState<ParsedRouteState>(() =>
@@ -65,10 +68,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = isUK
-      ? 'RU Procurement & Contract Solutions UK — Frameworks, Tenders & Contracts'
-      : 'RU Procurement & Contract Solutions — Strategic Procurement & Tender Advisory';
-  }, [isUK]);
+    applySeoMetadata(route, region, params);
+  }, [route, region, params]);
 
   const navigate = useCallback(
     (nextRoute: NavRoute, nextParams?: Record<string, string>) => {
@@ -162,6 +163,12 @@ export default function App() {
               onNavigate={navigate}
             />
           )}
+          {route === '/privacy' && (
+            <LegalPage kind="privacy" onNavigate={navigate} />
+          )}
+          {route === '/terms' && (
+            <LegalPage kind="terms" onNavigate={navigate} />
+          )}
         </main>
 
         <GovernanceStrip />
@@ -170,6 +177,10 @@ export default function App() {
           onNavigate={navigate}
           onOpenBrief={openBriefWithService}
           onOpenCapabilities={() => setCapabilityOpen(true)}
+        />
+
+        <StickyWhatsAppBar
+          onBookCall={() => openBriefWithService('Tender Advisory')}
         />
 
         <ScrollToTopButton />

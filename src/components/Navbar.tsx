@@ -1,7 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, FileText, Menu, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  FileText,
+  Menu,
+  MessageCircle,
+  Phone,
+  X,
+} from 'lucide-react';
 import { useRegion } from '../context/RegionContext';
 import { NAV_LINKS, type NavRoute } from '../data/content';
+import {
+  BOOK_CALL_SHORT_LABEL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  WHATSAPP_URL,
+} from '../data/packages';
 import { UK_NAV_LINKS } from '../data/ukContent';
 import { routeToHash } from '../utils/advisory';
 import { BrandLogo } from './BrandLogo';
@@ -369,9 +384,29 @@ export function Navbar({
                   }}
                   className="flex w-full items-center justify-between px-4 py-2.5 text-[12px] font-semibold text-white hover:bg-white/[0.08] hover:text-[#7EA8CC] transition-colors cursor-pointer"
                 >
-                  <span>Submit a Brief</span>
+                  <span>{BOOK_CALL_SHORT_LABEL}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#7EA8CC]" aria-hidden="true" />
                 </button>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={regionOpen ? 0 : -1}
+                  onClick={() => setOpenDropdown(null)}
+                  className="flex w-full items-center justify-between px-4 py-2.5 text-[12px] font-normal text-white/90 hover:bg-white/[0.08] hover:text-[#7EE2A8] transition-colors"
+                >
+                  <span>WhatsApp us</span>
+                  <MessageCircle className="h-3.5 w-3.5 text-[#7EE2A8]" aria-hidden="true" />
+                </a>
+                <a
+                  href={CONTACT_PHONE_TEL}
+                  tabIndex={regionOpen ? 0 : -1}
+                  onClick={() => setOpenDropdown(null)}
+                  className="flex w-full items-center justify-between px-4 py-2.5 text-[12px] font-normal text-white/85 hover:bg-white/[0.08] hover:text-white transition-colors tabular-nums"
+                >
+                  <span>{CONTACT_PHONE_DISPLAY}</span>
+                  <Phone className="h-3.5 w-3.5 text-[#7EA8CC]" aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   tabIndex={regionOpen ? 0 : -1}
@@ -647,6 +682,30 @@ export function Navbar({
               );
             })}
           </nav>
+
+          <div className="mt-5 pt-4 border-t border-white/15 flex flex-col gap-2.5">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#1F9D55] px-5 text-[13px] font-semibold text-white hover:bg-[#1A8849] transition-colors"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>WhatsApp &middot; {CONTACT_PHONE_DISPLAY}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenBrief();
+              }}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#0A224E] hover:bg-[#F2F4F8] transition-colors cursor-pointer"
+            >
+              <span>{BOOK_CALL_SHORT_LABEL}</span>
+              <ArrowUpRight className="h-4 w-4 text-[#2E5E8A]" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       )}
     </header>

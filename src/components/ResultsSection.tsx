@@ -1,9 +1,7 @@
-import { ArrowUpRight, Clock, FileCheck2, FileText, Film, Mail, Maximize2 } from 'lucide-react';
+import { ArrowUpRight, FileCheck2, FileText, Maximize2 } from 'lucide-react';
 import {
   BRAND_PARTNERS,
   CLIENT_SAMPLES,
-  CLIENT_VIDEO_TESTIMONIAL,
-  CONTACT_EMAIL,
   OFFICIAL_PROOFS,
   RECENT_OUTCOMES,
   type OfficialProofDoc,
@@ -14,7 +12,6 @@ import {
   UK_BRAND_PARTNERS,
   UK_CLIENT_SAMPLES,
   UK_RESULTS_COPY,
-  UK_VIDEO_TESTIMONIAL,
 } from '../data/ukContent';
 
 interface ResultsSectionProps {
@@ -35,7 +32,6 @@ export function ResultsSection({
     (d) => d.id !== 'buy-nsw-confirmation'
   ).length;
   const latestNotice = OFFICIAL_PROOFS.find((d) => d.id === 'nsw-ed-panel');
-  const videoSlot = isUK ? UK_VIDEO_TESTIMONIAL : CLIENT_VIDEO_TESTIMONIAL;
 
   return (
     <section
@@ -174,7 +170,7 @@ export function ResultsSection({
                   <p className="mt-2.5 text-[13px] font-semibold text-[#111317]">
                     {isUK
                       ? UK_RESULTS_COPY.secondMetricLabel
-                      : 'Active Partner Organizations'}
+                      : 'Active Partner Organisations'}
                   </p>
                 </div>
                 <p className="mt-4 sm:mt-5 text-[12px] leading-[1.58] text-[#525866]">
@@ -278,111 +274,6 @@ export function ResultsSection({
                 )}
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Client Video Testimonial Slot — Ready for real video upload */}
-        <div
-          id="video-testimonial"
-          className="mt-14 sm:mt-16 scroll-mt-24 rounded-2xl border hairline-border bg-[#F9F9FB] overflow-hidden"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="relative lg:col-span-6 bg-[#0A224E] min-h-[220px] sm:min-h-[260px] flex items-center justify-center overflow-hidden">
-              {videoSlot.available && videoSlot.videoUrl ? (
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={videoSlot.posterUrl || undefined}
-                  src={videoSlot.videoUrl}
-                  aria-label={videoSlot.title}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <>
-                  <img
-                    src={videoSlot.posterUrl}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center grayscale opacity-20"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#07193B]/95 via-[#0A224E]/85 to-[#0A224E]/70"
-                  />
-                  <div className="relative flex flex-col items-center text-center px-6 py-8">
-                    <div
-                      aria-hidden="true"
-                      className="flex h-14 w-14 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white"
-                    >
-                      <Film className="h-6 w-6 text-[#7EA8CC]" />
-                    </div>
-                    <p className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7EA8CC]">
-                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{videoSlot.statusLabel}</span>
-                    </p>
-                    <p className="mt-1.5 text-[13px] font-medium text-white/85">
-                      {videoSlot.eyebrow}
-                    </p>
-                  </div>
-                </>
-              )}
-            </div>
-
-            <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white">
-              <div>
-                <p className="eyebrow-label text-[#2E5E8A]">
-                  <span>{videoSlot.eyebrow}</span>
-                  {!videoSlot.available && (
-                    <span className="whitespace-nowrap text-[#525866]">
-                      {' '}
-                      &middot; {videoSlot.statusLabel}
-                    </span>
-                  )}
-                </p>
-                <h3
-                  className="font-display mt-2.5 text-[20px] sm:text-[23px] font-bold tracking-[-0.025em] leading-[1.2] text-[#0A224E]"
-                  style={{ textWrap: 'balance' }}
-                >
-                  {videoSlot.title}
-                </h3>
-                <p className="mt-3 text-[13px] leading-[1.64] text-[#525866]">
-                  {videoSlot.description}
-                </p>
-                {videoSlot.clientLabel && (
-                  <p className="mt-3 text-[12px] font-semibold text-[#0A224E]">
-                    {videoSlot.clientLabel}
-                  </p>
-                )}
-              </div>
-
-              <div className="mt-6 pt-5 border-t hairline-border flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}?subject=${
-                    isUK
-                      ? 'UK%20Client%20Reference%20Request'
-                      : 'Client%20Reference%20Request'
-                  }`}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#0A224E] px-5 py-2 text-[12px] font-semibold text-white hover:bg-[#0E2C63] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5E8A]"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#7EA8CC]" aria-hidden="true" />
-                  <span>Request a Reference</span>
-                </a>
-                {onOpenProof && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      document
-                        .getElementById('official-proofs')
-                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                    }
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border hairline-border bg-[#F6F7F9] px-5 py-2 text-[12px] font-semibold text-[#0A224E] hover:border-[#2E5E8A] hover:bg-white transition-colors cursor-pointer"
-                  >
-                    <span>View Official Letters</span>
-                  </button>
-                )}
-              </div>
-            </div>
           </div>
         </div>
 

@@ -6,6 +6,8 @@ import {
   Copy,
   FileText,
   Mail,
+  MessageCircle,
+  Phone,
 } from 'lucide-react';
 import { useRegion } from '../context/RegionContext';
 import {
@@ -15,6 +17,11 @@ import {
   type NavRoute,
   type ServiceOption,
 } from '../data/content';
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  WHATSAPP_URL,
+} from '../data/packages';
 import { UK_BRAND_PARTNERS, UK_MANDATES } from '../data/ukContent';
 import { routeToHash } from '../utils/advisory';
 import { BrandLogo } from './BrandLogo';
@@ -167,6 +174,24 @@ export function FooterSection({
             </p>
 
             <div className="mt-4 flex items-center gap-3.5 text-[#1E2430]">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp ${CONTACT_PHONE_DISPLAY}`}
+                title={`WhatsApp ${CONTACT_PHONE_DISPLAY}`}
+                className="transition-colors hover:text-[#1F9D55] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5E8A] rounded"
+              >
+                <MessageCircle className="h-[15px] w-[15px]" aria-hidden="true" />
+              </a>
+              <a
+                href={CONTACT_PHONE_TEL}
+                aria-label={`Call ${CONTACT_PHONE_DISPLAY}`}
+                title={`Call ${CONTACT_PHONE_DISPLAY}`}
+                className="transition-colors hover:text-[#2E5E8A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5E8A] rounded"
+              >
+                <Phone className="h-[15px] w-[15px]" aria-hidden="true" />
+              </a>
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Procurement%20or%20Tender%20Enquiry`}
                 aria-label={`Email ${CONTACT_EMAIL}`}
@@ -456,6 +481,15 @@ export function FooterSection({
                   Advisory Team
                 </p>
                 <div className="mt-0.5 flex flex-col items-start gap-1">
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-left text-[11px] font-semibold text-[#15803D] hover:text-[#0A224E] transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span>WhatsApp {CONTACT_PHONE_DISPLAY}</span>
+                  </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
@@ -474,7 +508,7 @@ export function FooterSection({
                     onClick={() => onOpenBrief('Tender Advisory')}
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0A224E] hover:text-[#2E5E8A] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5E8A] rounded"
                   >
-                    <span>Submit a Brief</span>
+                    <span>Book 15-min call</span>
                     <ArrowUpRight className="h-3 w-3 text-[#2E5E8A]" aria-hidden="true" />
                   </button>
                 </div>
@@ -486,28 +520,34 @@ export function FooterSection({
 
       {/* Bottom Slim Copyright & Utility Strip — Clear of Floating Scroll-to-Top Button */}
       <div className="border-t border-[#0A224E]/[0.08]">
-        <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row items-center justify-between gap-2.5 pl-5 pr-5 sm:pl-10 sm:pr-20 pt-3.5 pb-16 sm:pb-3.5 text-[10.5px] text-[#525866]">
-          <p>
-            &copy; {new Date().getFullYear()} RU Procurement &amp; Contract
-            Solutions{isUK ? ' UK' : ''}. All Rights Reserved.
+        <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row items-center justify-between gap-2.5 pl-5 pr-5 sm:pl-10 sm:pr-36 pt-3.5 pb-[78px] sm:pb-4 text-[10.5px] text-[#525866]">
+          <p className="text-center sm:text-left">
+            &copy; {new Date().getFullYear()} RU Procurement &amp; Contract Solutions{isUK ? ' UK' : ''}. All Rights Reserved.
           </p>
           <nav
-            aria-label="Footer utility links"
-            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5"
+            aria-label="Footer legal and utility links"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 pr-10 sm:pr-0"
           >
             <a
-              href={h('/firm', { focus: 'principles' })}
-              onClick={(e) => handleNav(e, '/firm', { focus: 'principles' })}
+              href={h('/privacy')}
+              onClick={(e) => handleNav(e, '/privacy')}
               className="hover:text-[#0A224E] transition-colors"
             >
-              Operating Principles
+              Privacy Policy
+            </a>
+            <a
+              href={h('/terms')}
+              onClick={(e) => handleNav(e, '/terms')}
+              className="hover:text-[#0A224E] transition-colors"
+            >
+              Terms
             </a>
             <a
               href={h('/firm', { focus: 'faq' })}
               onClick={(e) => handleNav(e, '/firm', { focus: 'faq' })}
               className="hover:text-[#0A224E] transition-colors"
             >
-              Governance &amp; FAQ
+              FAQ
             </a>
             <a
               href={h('/firm', { focus: 'contact' })}

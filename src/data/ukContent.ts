@@ -55,7 +55,7 @@ export const UK_BRAND_SECTORS: readonly {
   { key: 'all', label: 'All Brands' },
   { key: 'construction', label: 'Construction & Glazing' },
   { key: 'property', label: 'Property & Interiors' },
-  { key: 'fm', label: 'Facilities & Cleaning' },
+  { key: 'fm', label: 'Facilities, Grounds & Cleaning' },
 ];
 
 export const UK_BRAND_PARTNERS: readonly UkBrandPartner[] = [
@@ -503,7 +503,7 @@ export const UK_NAV_LINKS: readonly NavLinkItem[] = [
         params: { sector: 'property' },
       },
       {
-        label: 'Facilities & Cleaning',
+        label: 'Facilities, Grounds & Cleaning',
         description: 'RMSS LTD, The Cleaning Hub & Aiko Bespoke',
         route: '/brands',
         params: { sector: 'fm' },
@@ -576,10 +576,10 @@ export const UK_NAV_LINKS: readonly NavLinkItem[] = [
 
 export const UK_HERO_COPY = {
   subline:
-    'Public sector frameworks, competitive tenders, and commercial contracts built for UK construction, property, and facilities teams.',
+    'We check your eligibility, prepare your documents, and help you submit a compliant tender — for cleaning, facilities, grounds maintenance, construction, glazing, flooring, plumbing and property services across the UK.',
   tagline:
-    'UK procurement, framework bidding, and contract solutions—from initial brief to award.',
-  proofCta: 'View Track Record',
+    'Fixed-fee eligibility checks, document preparation, and full UK tender support — from review to submission.',
+  proofCta: 'View Packages & Prices',
 };
 
 export const UK_MANDATE_COPY = {
@@ -587,7 +587,7 @@ export const UK_MANDATE_COPY = {
   headline:
     'Turning complex UK tender packs and framework criteria into clear, commercially defensible bids.',
   body:
-    'Working directly alongside directors, estimators, and operations leads across the United Kingdom, our dedicated tender, contract, and procurement specialists support every stage—from SSIP readiness and SQ/ITT responses through balanced JCT and NEC4 contract execution.',
+    'Working directly alongside directors, estimators, and operations leads across cleaning, facilities, grounds maintenance, construction, glazing, flooring, plumbing, and property services, our specialists support every stage—from eligibility checks and SQ/PSQ responses through compliant portal submission.',
 };
 
 export const UK_MANDATES: readonly MandateItem[] = [
@@ -662,9 +662,9 @@ export const UK_SECTOR_SHOWCASE: readonly UkSectorShowcaseItem[] = [
   {
     id: 'uk-facilities-cleaning',
     index: '03',
-    title: 'Facilities & Cleaning Services',
+    title: 'Facilities, Grounds & Cleaning Services',
     caption:
-      'High-scoring quality submissions, COSHH and mobilisation alignment, and balanced service agreements for UK buyers.',
+      'High-scoring quality submissions for commercial cleaning, grounds maintenance, security, and facilities contracts across the UK.',
     image: '/assets/photos/contract_review.jpg',
     alt: 'Advisory specialists reviewing UK tender and contract documentation',
     sectorKey: 'fm',
@@ -828,14 +828,14 @@ export const UK_VIDEO_TESTIMONIAL: ClientVideoTestimonial = {
 };
 
 export const UK_RESULTS_COPY = {
-  eyebrow: 'Group Track Record & UK Deliverables',
+  eyebrow: 'Group Track Record (Australia)',
   headline:
-    'Verified contract wins and 18 inspectable UK client deliverables.',
-  spotlightEyebrow: 'Verified Group Outcome',
+    '18 inspectable UK deliverables, plus our international group track record.',
+  spotlightEyebrow: 'Group Track Record · Australia',
   spotlightTitle:
-    'Appointed to NSW Dept. of Education Panel & buy.nsw Scheme.',
+    'Appointed to NSW Dept. of Education Panel & buy.nsw Scheme (Australia).',
   spotlightSummary:
-    'As part of our international advisory track record, client Mainworx Pty Ltd secured Standing Offer Deed acceptance for Roofing Trade Services (SINSW07554/25) and approval under buy.nsw for general construction works up to $1M.',
+    'From our wider international group track record in Australia, client Mainworx Pty Ltd secured Standing Offer Deed acceptance for Roofing Trade Services (SINSW07554/25) and approval under buy.nsw for general construction works up to $1M.',
   deliverableMetricValue: '18',
   deliverableMetricLabel: 'Inspectable UK Deliverables',
   deliverableMetricBody:
@@ -843,15 +843,15 @@ export const UK_RESULTS_COPY = {
   secondMetricValue: '9',
   secondMetricLabel: 'Active UK Partner Brands',
   secondMetricBody:
-    'Supporting UK businesses across construction, glazing, flooring, plumbing, property refurbishment, security, and bespoke cleaning services.',
+    'Supporting UK businesses across cleaning, facilities, grounds maintenance, construction, glazing, flooring, plumbing, property refurbishment, and security services.',
   subHeadline: '18 Published UK Client Sample PDFs',
   subBody:
-    'Browse real UK tender documentation across eight active partner organisations, alongside verified group approvals from our international portfolio.',
-  winsEyebrow: 'Group Wins & Achievements',
-  proofsEyebrow: 'Verified International Documentation',
-  proofsHeadline: 'Official government approvals & panel acceptance letters.',
+    'Browse 18 real UK tender documents across our nine active UK partner brands (8 brands currently have published sample PDFs), alongside verified group approvals from Australia below.',
+  winsEyebrow: 'Group Track Record (Australia)',
+  proofsEyebrow: 'Group Track Record · International Proof (Australia)',
+  proofsHeadline: 'Official government approvals from our Australian group portfolio.',
   proofsBody:
-    'Real client outcomes from our global advisory group backed by formal approval notices. Select any document to inspect full size.',
+    'These notices are from our group’s Australian engagements and are shown transparently as international track record. Select any document to inspect full size.',
 };
 
 export function getUkRecentOutcomes(auOutcomes: readonly RecentOutcome[]): readonly RecentOutcome[] {

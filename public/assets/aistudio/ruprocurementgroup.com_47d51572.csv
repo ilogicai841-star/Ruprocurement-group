@@ -1,0 +1,8 @@
+﻿type,name,content,ttl,proxied,priority,data,comment,tags,id
+CNAME,www.ruprocurementgroup.com,ruprocurementgroup.com,1,true,,,,,2a3f1843e947c2a6cedee288b2bc4664
+MX,ruprocurementgroup.com,mx2.hostinger.com,1,false,10,,,,a56b57188ce246f15a3eacd85e3af97a
+MX,ruprocurementgroup.com,mx1.hostinger.com,1,false,5,,,,221187fd9978136ffa767ba4258158f4
+TXT,_dmarc.ruprocurementgroup.com,"""v=DMARC1; p=none;""",1,false,,,,,0987c723fc76a5810a435ba8ce92cde6
+TXT,hostingermail1._domainkey.ruprocurementgroup.com,"""v=DKIM1; k=rsa; p=MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAxr5ccCKXJ3rnofUqCZers8i71QL7sMBwPKqhnwbVr0YFTzYu48/VLrju/mPDBS/DwNIGRrwh9lKRTUl6pb+5wtdXYZpKQtdfmfiEvOxLCnte37lW8ApvR9N/yLiZL70VzjMRldK9a55+9zQDrsstQZ0HaOAjOrzalv7MRJIdQkV2hapzKTCZDA7Mw/Ums4CHA"" ""ySj7P4G11vCsbtDFZ24OFa8cMDpMF3aUaVPZ7DOG5qOAgi47L58R5ADkmXMV+tNPK8dYIC/b3Nt9QlyQ8jjuUl9m5zMpWyHu00qjFkdRAs9tgP+/FAmOPYzl8A/xIyA+BzuzUPplC9f/MWtjBj6ln2Uf4Uizn4VXq0TAbwLMfPgNB7l1bypWlh+PZZdjKzNqnNN4pjolzyH/40AdeaC3ylnDTNy1kqeM5h/A877xN9YM1zJgdIqhXi/EdJ8EknT"" ""R0JhQcOV514GFs0rukfm6Xbdl9Cb9ktdo/uDV3qFSlc2MnaDoTkpBEKyAjhOcv/xAgMBAAE=""",1,false,,,,,3185831231cd760ff6020e60e039e995
+TXT,ruprocurementgroup.com,"""v=spf1 include:_spf.mail.hostinger.com ~all""",1,false,,,,,8f711dcf5d77e518d86911ab5e5128ab
+AAAA,ruprocurementgroup.com,100::,1,true,,,,,0949987a1dd955fcb3da0452faaea5a3
