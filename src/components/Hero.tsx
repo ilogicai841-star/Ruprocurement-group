@@ -42,7 +42,7 @@ export function Hero({ onOpenBrief, onViewProof }: HeroProps) {
           ? 'RU Procurement & Contract Solutions UK'
           : 'RU Procurement & Contract Solutions'
       }
-      className="relative flex min-h-[88svh] sm:min-h-[92svh] w-full flex-col justify-between overflow-hidden bg-[#16191F]"
+      className="relative flex min-h-[92svh] sm:min-h-[96svh] w-full flex-col justify-between gap-10 sm:gap-14 overflow-hidden bg-[#16191F]"
     >
       {/* Full-bleed monochrome architectural skyline background */}
       <img
@@ -59,8 +59,8 @@ export function Hero({ onOpenBrief, onViewProof }: HeroProps) {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0E17]/78 via-[#0A0E17]/58 to-[#0A0E17]/88"
       />
 
-      {/* Top spacer matching fixed navbar height */}
-      <div aria-hidden="true" className="h-20 sm:h-24 shrink-0" />
+      {/* Generous top spacer giving clear separation below the fixed header/menu */}
+      <div aria-hidden="true" className="h-[88px] sm:h-[112px] lg:h-[124px] shrink-0" />
 
       {/* Center focal anchor: Benefit headline + sub-headline + 15-min call & WhatsApp */}
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-5 sm:px-6 text-center">
@@ -142,7 +142,7 @@ export function Hero({ onOpenBrief, onViewProof }: HeroProps) {
       </div>
 
       {/* Bottom calm positioning line */}
-      <div className="relative z-10 mx-auto w-full max-w-4xl px-6 pt-8 pb-12 sm:pb-11 text-center">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-6 pb-12 sm:pb-12 text-center">
         <p className="text-[12px] sm:text-[13px] font-normal leading-[1.6] tracking-[0.01em] text-white/75">
           {copy.tagline}
         </p>
